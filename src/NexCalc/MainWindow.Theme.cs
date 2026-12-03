@@ -32,6 +32,8 @@ public partial class MainWindow
                 RestoreSelection(settings, "Angle", angleCombo);
                 RestoreSelection(settings, "Format", displayCombo);
                 RestoreSelection(settings, "Digits", displayDigits);
+                RestoreSelection(settings, "ProgrammerBase", progBase);
+                RestoreSelection(settings, "ProgrammerWidth", progWidth);
                 mathPrintToggle.IsChecked = settings.GetValue("MathPrint") is 1;
                 SetTheme(settings.GetValue("LightTheme") is 1);
             }
@@ -56,6 +58,8 @@ public partial class MainWindow
             settings.SetValue("Angle", angleCombo.SelectedIndex);
             settings.SetValue("Format", displayCombo.SelectedIndex);
             settings.SetValue("Digits", displayDigits.SelectedIndex);
+            settings.SetValue("ProgrammerBase", progBase.SelectedIndex);
+            settings.SetValue("ProgrammerWidth", progWidth.SelectedIndex);
             settings.SetValue("MathPrint", mathPrintToggle.IsChecked == true ? 1 : 0);
             settings.SetValue("LightTheme", lightTheme ? 1 : 0);
         }

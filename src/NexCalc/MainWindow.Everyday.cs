@@ -14,8 +14,9 @@ public partial class MainWindow
         BuildStandard();
         BuildCarpenter();
         BuildConverter();
-        AddNumberPad(graphPad, Plot, true, graphExpr, graphExpr2, graphMinText, graphMaxText,
-            graphYminText, graphYmaxText, graphSamplesText, graphXsclText, graphYsclText);
+        AddNumberPad(statPad, EvaluateStatistics, true, [statExpr], onClear: () => statMsg.Text = "");
+        AddNumberPad(graphPad, Plot, true, [graphExpr, graphExpr2, graphMinText, graphMaxText,
+            graphYminText, graphYmaxText, graphSamplesText, graphXsclText, graphYsclText]);
     }
 
     void BuildStandard()
@@ -144,7 +145,7 @@ public partial class MainWindow
         input.Text = "1";
         AddKeys(panelConverter, 1, ["Swap units"], _ => (from.SelectedIndex, to.SelectedIndex) = (to.SelectedIndex, from.SelectedIndex));
         var output = AddResult(panelConverter);
-        AddNumberPad(panelConverter, Calculate, false, input);
+        AddNumberPad(panelConverter, Calculate, false, [input]);
         OnEnter(input, Calculate);
 
         void Calculate()
@@ -223,7 +224,7 @@ public partial class MainWindow
         panel.Children.Add(grid);
     }
 
-    void AddNumberPad(Panel panel, Action calculate, bool expression, params TextBox[] fields)
+    void AddNumberPad(Panel panel, Action calculate, bool expression, TextBox[] fields, Action? onClear = null)
     {
         TextBox? active = null;
         foreach (var field in fields)
@@ -234,6 +235,7 @@ public partial class MainWindow
             var target = active is { IsVisible: true } ? active : fields[0];
             if (target.Text == "auto" && key is not ("DEL" or "Clear")) target.SelectAll();
             EditInput(target, key);
+            if (key == "Clear") onClear?.Invoke();
         }
         AddKeys(panel, 5, ["7", "8", "9", "/", "DEL", "4", "5", "6", "+", "Clear",
             "1", "2", "3", "-", "*", "0", ".", "SPC", "%", "="], Press);

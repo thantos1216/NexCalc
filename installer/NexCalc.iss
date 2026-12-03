@@ -1,7 +1,7 @@
 ; NexCalc installer script - Inno Setup 6
 ; Builds NexCalc-Setup-1.0.0.exe from the self-contained publish output in release\app
 
-#define MyVersion "1.1.0"
+#define MyVersion "1.1.1"
 #ifndef AppSource
   #define AppSource "..\release\app"
 #endif

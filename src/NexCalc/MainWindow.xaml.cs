@@ -187,6 +187,22 @@ public partial class MainWindow : Window
         }
     }
 
+    void GraphType_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        int selected = ((ComboBox)sender).SelectedIndex;
+        string primary = selected switch
+        {
+            1 => "r(θ)",
+            2 => "X(t), use x for t",
+            _ => "Y1 = f(x)"
+        };
+        string secondary = selected == 2 ? "Y(t), use x for t" : "Y2 = g(x) (optional)";
+        graphExpr.ToolTip = primary;
+        graphExpr2.ToolTip = secondary;
+        System.Windows.Automation.AutomationProperties.SetName(graphExpr, primary);
+        System.Windows.Automation.AutomationProperties.SetName(graphExpr2, secondary);
+    }
+
     void GraphExpr_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter)
@@ -283,7 +299,7 @@ public partial class MainWindow : Window
         string kind = (string)((Button)sender).Tag;
         string y1 = graphExpr.Text;
         string y2 = graphExpr2.Text;
-        if (polarCheck.IsChecked == true || paramCheck.IsChecked == true)
+        if (graphType.SelectedIndex != 0)
         {
             graphMsg.Text = "Root and Inter work on cartesian plots (Y1 = f(x), Y2 = g(x)).";
             return;
@@ -338,7 +354,7 @@ public partial class MainWindow : Window
         double y0 = trYs![trIdx];
         if (kind == "tan")
         {
-            if (polarCheck.IsChecked == true || paramCheck.IsChecked == true)
+            if (graphType.SelectedIndex != 0)
             {
                 graphMsg.Text = "Tangent works on cartesian plots (Y1 = f(x)).";
                 return;
@@ -413,8 +429,8 @@ public partial class MainWindow : Window
         if (!int.TryParse(graphSamplesText.Text, out samples)) samples = 100;
         if (samples < 10) samples = 10;
         if (samples > 500) samples = 500;
-        bool param = paramCheck.IsChecked == true;
-        bool polar = polarCheck.IsChecked == true;
+        bool param = graphType.SelectedIndex == 2;
+        bool polar = graphType.SelectedIndex == 1;
         if (param)
         {
             if (string.IsNullOrWhiteSpace(graphExpr.Text) || string.IsNullOrWhiteSpace(graphExpr2.Text))
@@ -791,11 +807,12 @@ public partial class MainWindow : Window
         else if (t == "\u0177") insert = "yhat(";
         else if (t == "x\u0302") insert = "xhat(";
         else insert = t;
-        statExpr.Text += insert;
-        statExpr.CaretIndex = statExpr.Text.Length;
+        EditInput(statExpr, insert, literal: true);
     }
 
-    void StatEval_Click(object sender, RoutedEventArgs e)
+    void StatEval_Click(object sender, RoutedEventArgs e) => EvaluateStatistics();
+
+    void EvaluateStatistics()
     {
         statMsg.Text = "";
         Result r = NexCalc.Core.Expression.Calculate(statExpr.Text, CurrentMode());
@@ -814,7 +831,9 @@ public partial class MainWindow : Window
 
     void StatExpr_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
-        if (e.Key == System.Windows.Input.Key.Enter) StatEval_Click(sender, e);
+        if (e.Key != Key.Enter) return;
+        EvaluateStatistics();
+        e.Handled = true;
     }
 
     // ---------- Programmer (Base-N) tab ----------

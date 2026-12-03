@@ -18,7 +18,9 @@ dotnet run --project src/NexCalc
 The **Menu** switches modes. In Scientific mode, **Shift** reveals alternate
 functions for the next alternate keypress. **Norm** displays the exact fraction
 alongside a rounded decimal when applicable. Use **Number pad** in Graph mode to
-enter expressions or adjust plot settings.
+enter expressions or adjust plot settings. Choose Cartesian, Polar, or Parametric
+from the plot type menu. Statistics includes a number pad for entering data and
+expressions. Programmer remembers its input base and word size.
 
 Carpenter supports Imperial and Metric length, area, volume, board feet, diagonals,
 and material quantity. The Unit Converter covers length, mass, volume, area,

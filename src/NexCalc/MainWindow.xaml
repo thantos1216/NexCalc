@@ -282,7 +282,8 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Border Background="{DynamicResource SurfaceBrush}" Padding="10" CornerRadius="6" Margin="0,0,0,6"
                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
@@ -330,6 +331,7 @@
                     <Button Content="&#x0177;" Click="StatKey_Click" Foreground="{DynamicResource AccentBrush}"/>
                     <Button Content="x&#x0302;" Click="StatKey_Click" Foreground="{DynamicResource AccentBrush}"/>
                 </UniformGrid>
+                <StackPanel x:Name="statPad" Grid.Row="4" Margin="0,8,0,0"/>
             </Grid>
             <Grid x:Name="panelGraph" Visibility="Collapsed" Margin="16,16,16,16">
             <Grid>
@@ -370,10 +372,12 @@
                     <TextBlock Text="Yscl:" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="4,0,0,0"/>
                     <TextBox x:Name="graphYsclText" Width="40" Text="1" Margin="4,0,6,0"
                              Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}" BorderBrush="{DynamicResource BorderBrush}"/>
-                    <CheckBox x:Name="polarCheck" Content="polar r(θ)" Margin="10,0,0,0"
-                              Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
-                    <CheckBox x:Name="paramCheck" Content="param X(x),Y(x)" Margin="10,0,0,0"
-                              Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="graphType" SelectedIndex="0" Margin="6,2"
+                              AutomationProperties.Name="Plot type" SelectionChanged="GraphType_Changed">
+                        <ComboBoxItem Content="Cartesian"/>
+                        <ComboBoxItem Content="Polar"/>
+                        <ComboBoxItem Content="Parametric"/>
+                    </ComboBox>
                     <Button Content="Number pad" Click="GraphPad_Click" Padding="8,2"/>
                     <Button Content="Plot" Click="Plot_Click" Padding="10,2" Margin="10,0,0,0" VerticalAlignment="Center"/>
                     <Button Content="Zoom In" Click="Zoom_Click" Tag="in" Padding="8,2" Margin="6,0,0,0" VerticalAlignment="Center"/>
